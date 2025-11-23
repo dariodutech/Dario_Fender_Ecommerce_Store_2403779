@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Invoice Page</title>
+</head>
+<body>
+
+<style>
+
+     body {
+       background-color: LightGray;
+       font-family: Arial;
+}
+
+    h1 {
+      color: navy;
+}
+
+    h2 {
+      color: navy;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+}
+</style>
+
+<center><h1>INVOICE</h1></center>
+<center><p>Order #123FHS</p></center>
+
+<h2>Company Information</h2>
+<p>
+    Shop Name: Fender Home Supply<br>
+    Email: fenderhomesupply@gmail.com<br>
+    Phone: (876) 413-7896
+</p><br><br>
+
+<div id="invoice">
+    <h1>Thank you for your purchase!</h1>
+    <ul id="itemList"></ul>
+    <p id="total"></p>
+    <button onclick="goBack()">Checkout</button>
+</div>
+
+<script>
+window.onload = function() {
+    let purchases = JSON.parse(localStorage.getItem("invoice")) || [];
+    let itemList = document.getElementById("itemList");
+    let totalPrice = 0;
+
+    purchases.forEach(function(purchase) {
+        let li = document.createElement("li");
+        let price = Number(purchase.price);
+        li.textContent = purchase.name + " - $" + purchase.price.toLocaleString();
+        itemList.appendChild(li);
+        totalPrice += purchase.price;
+    });
+
+    document.getElementById("total").textContent = "Total: $" + totalPrice.toLocaleString();
+}
+
+function goBack() {
+    window.location.href = "FenderHomeSupply.html";
+}
+</script>
+
+</body>
+</html>

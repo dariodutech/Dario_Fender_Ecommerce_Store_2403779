@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> <title> Your Cart </title> </head>
+
+<body>
+
+<style>
+
+     body {
+       background-color: LightGray;
+       font-family: Arial;
+}
+
+    h1 {
+      color: navy;
+}
+
+    h2 {
+      color: navy;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+}
+</style>
+
+
+     <h1>Your Cart</h1>
+    <div id="box">
+      <ul id="cartList"></ul>
+     <p>Total: $<span id="total">0</span></p>
+       <a href="FenderHomeSupply.html">⬅ Back to Store</a>
+   </div>
+   <script>
+    window.onload = function() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartList = document.getElementById("cartList");
+    let total = 0;
+
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.name + " - $" + item.price.toLocaleString();
+         cartList.appendChild(li);
+
+        total += item.price;
+    });
+
+    document.getElementById("total").textContent = total.toLocaleString();
+};
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
